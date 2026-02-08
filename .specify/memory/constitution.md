@@ -1,55 +1,61 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: N/A → 1.0.0 (Initial version)
+List of modified principles: N/A (New constitution)
+Added sections: All sections are new to this project
+Removed sections: N/A
+Templates requiring updates: 
+- ✅ .specify/templates/plan-template.md - Updated to reflect new principles
+- ✅ .specify/templates/spec-template.md - Updated to reflect new principles  
+- ✅ .specify/templates/tasks-template.md - Updated to reflect new principles
+Follow-up TODOs: None
+-->
+# Todo AI Chatbot – Cloud-Native Deployment (Hackathon II, Phase IV) Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Reproducibility
+All deployment steps must be documented and repeatable on any developer machine.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Scalability
+Backend and frontend must run as stateless services, supporting horizontal scaling.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Security
+Secrets (JWT, DB credentials) must be managed via Kubernetes Secrets, never hardcoded.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Portability
+Helm charts must work both on Minikube (local) and be adaptable for cloud (Phase V).
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Observability
+Logs and metrics must be accessible via kubectl-ai/kagent for AI‑Ops automation.
 
-### [PRINCIPLE_6_NAME]
+### AI‑Ops Integration
+kagent must be integrated for scaling and monitoring commands.
 
+## Key Standards
 
-[PRINCIPLE__DESCRIPTION]
+Containerization: Backend (FastAPI + MCP) and frontend (Next.js) must each have Dockerfiles.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Orchestration: Helm charts must define deployments, services, and ingress for both apps.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Database: Neon DB connection must be configurable via environment variables and secrets.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Ingress: Minikube ingress must expose frontend UI and backend API endpoints.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+AI‑Ops: kubectl-ai and kagent must be integrated for scaling and monitoring commands.
+
+## Constraints
+
+Environment: Minikube (latest stable), Helm 3+, Docker Desktop or WSL2 backend.
+
+Replicas: Minimum 2 replicas for backend to demonstrate stateless scaling.
+
+Secrets: JWT secret and DB URL stored in Kubernetes Secrets, mounted via env vars.
+
+Ingress: Single domain routing (e.g., /api → backend, / → frontend).
+
+Documentation: README must include setup instructions for Minikube + Helm deployment.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+All deployments must comply with the listed principles; Deviations require explicit approval; Success criteria must be met before phase completion; Use README.md for runtime deployment guidance
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-02-08 | **Last Amended**: 2026-02-08
